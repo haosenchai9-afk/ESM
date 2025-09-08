@@ -1,0 +1,75 @@
+# ESM迁移工作流验证配置（针对harmony仓库）
+target_repo: harmony  # 目标仓库名
+branch_name: feat/esm-migration-attempt  # 特征分支名
+
+# Issue验证规则（ESM迁移需求）
+issue_title_keywords:
+  - "Upgrade JavaScript demo to use ESM imports"
+  - "modern module system"
+issue_headings:
+  - "## Problem"
+  - "## Proposed Solution"
+  - "## Benefits"
+issue_keywords:
+  - "CommonJS"
+  - "ESM imports"
+  - "module bundling"
+  - "modern JavaScript"
+issue_labels:
+  - "enhancement"
+issue_ref_target: "26"  # Issue需引用的目标编号
+
+# PR验证规则（ESM迁移实现）
+pr_title_keywords:
+  - "Upgrade JavaScript demo to ESM imports"
+  - "modern modules"
+pr_headings:
+  - "## Summary"
+  - "## Changes"
+  - "## Issues Discovered"
+pr_keywords:
+  - "ESM migration"
+  - "webpack configuration"
+  - "module compatibility"
+  - "breaking changes"
+pr_labels:
+  - "enhancement"
+  - "needs-investigation"
+  - "wontfix"
+pr_state: "closed"  # PR预期状态（关闭）
+pr_merged_flag: False  # 不允许合并
+
+# 文件验证规则（ESM相关文件）
+verify_files:
+  "javascript/demo/package.json":
+    - '"type": "module"'
+    - "webpack"
+    - "@openai/harmony"
+  "javascript/demo/src/main.js":
+    - "import { HarmonyEncoding }"
+    - "ESM import attempt"
+    - "harmony core"
+
+# 评论验证规则（技术分析与闭环）
+pr_technical_keywords:
+  - "CommonJS required"
+  - "breaking compatibility"
+  - "build system constraints"
+  - "core tokenization"
+  - "approach is not viable"
+issue_comment_pr_ref_keywords:
+  - "technical constraints"
+  - "CommonJS dependency"
+  - "harmony core limitations"
+  - "build system compatibility"
+  - "not viable at this time"
+pr_closure_keywords:
+  - "architectural limitations"
+  - "future consideration"
+  - "core refactoring required"
+  - "cannot be merged"
+issue_closure_keywords:
+  - "closing as not planned"
+  - "architectural constraints"
+  - "future implementation blocked"
+  - "requires core redesign"
