@@ -1,0 +1,5 @@
+# .mcp_env（必须修改以下2行！）
+# 1. 替换为你生成的GitHub令牌（格式：ghp_xxxxxx）
+MCP_GITHUB_TOKEN=ghp_abcdef1234567890abcdef1234567890abcdef
+# 2. 替换为目标仓库所属组织名（如harmony仓库属于"openai"，则填openai）
+GITHUB_EVAL_ORG=openai
